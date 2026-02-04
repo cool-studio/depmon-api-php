@@ -1,0 +1,7 @@
+docs/**
+test/**
+.*
+composer.json
+git_push.sh
+phpunit.xml.dist
+README.md

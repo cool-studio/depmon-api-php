@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "@openapitools/openapi-generator-cli": "^2.28.0"
+  },
+  "scripts": {
+    "build": "npx @openapitools/openapi-generator-cli generate -i ./api.json -g php -o . -c ./config.yml",
+    "config-help": "npx @openapitools/openapi-generator-cli config-help -g php"
+  }
+}
