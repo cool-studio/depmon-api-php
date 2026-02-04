@@ -1,0 +1,118 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "CoolStudio - Dependency Monitor",
+        "version": "0.0.1"
+    },
+    "servers": [
+        {
+            "url": "http://laravel.test/api",
+            "description": "devcontainer"
+        },
+        {
+            "url": "http://localhost/api",
+            "description": "Local"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Deployments"
+        }
+    ],
+    "paths": {
+        "/deployments": {
+            "post": {
+                "operationId": "deployment.registerDeployment",
+                "tags": [
+                    "Deployments"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ParseManifest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`Deployment`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Deployment"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Deployment": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "environment_id": {
+                        "type": "integer"
+                    },
+                    "project_id": {
+                        "type": "integer"
+                    },
+                    "manifest_id": {
+                        "type": "integer"
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "id",
+                    "environment_id",
+                    "project_id",
+                    "manifest_id",
+                    "created_at",
+                    "updated_at"
+                ],
+                "title": "Deployment"
+            },
+            "ParseManifest": {
+                "type": "object",
+                "properties": {
+                    "environmentId": {
+                        "type": "string"
+                    },
+                    "platform": {
+                        "type": "string"
+                    },
+                    "lockFile": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "environmentId",
+                    "platform",
+                    "lockFile"
+                ],
+                "title": "ParseManifest"
+            }
+        }
+    }
+}

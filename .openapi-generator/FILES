@@ -1,0 +1,9 @@
+lib/Api/DeploymentsApi.php
+lib/ApiException.php
+lib/Configuration.php
+lib/FormDataProcessor.php
+lib/HeaderSelector.php
+lib/Model/Deployment.php
+lib/Model/ModelInterface.php
+lib/Model/ParseManifest.php
+lib/ObjectSerializer.php
